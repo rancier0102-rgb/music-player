@@ -1,3 +1,3 @@
-# 🎵 Music Player PWA
+# 🎵 Mc Player PWA
 
 
