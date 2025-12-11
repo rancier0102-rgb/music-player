@@ -1,0 +1,54 @@
+# Dependencias
+node_modules/
+
+# Replit específico
+.replit
+replit.nix
+.cache/
+.local/
+.upm/
+.config/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Descargas de música
+downloads/*.flac
+downloads/*.mp3
+downloads/*.wav
+
+# Backups
+*.backup
+*.backup2
+
+# Variables de entorno
+.env
+.env.local
+
+# ================================
+# Específico de este proyecto
+# ================================
+
+# Replit específico
+.replit
+replit.nix
+.upm/
+.local/
+.config/
+
+# Archivos de música descargados
+downloads/*.flac
+downloads/*.mp3
+downloads/*.wav
+downloads/*.m4a
+
+# Backups
+*.backup
+*.backup2
+
+# Archivos generados
+generated-icon.png
+setup_pwa.sh
+test.html

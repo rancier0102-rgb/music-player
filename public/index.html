@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <h1>Music</h1>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search songs or albums...">
+                <button id="search-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="tabs">
+                <button class="tab active" data-tab="songs">Songs</button>
+                <button class="tab" data-tab="albums">Albums</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main">
+            <!-- Home Section -->
+            <section id="section-home" class="section active">
+                <!-- Recent Searches -->
+                <div id="recent-section" class="home-section" style="display: none;">
+                    <div class="section-title">
+                        <span>Recent Searches</span>
+                        <button id="clear-recent" class="text-btn">Clear</button>
+                    </div>
+                    <div id="recent-searches" class="chips"></div>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="home-section">
+                    <div class="section-title">
+                        <span>Discover</span>
+                        <button id="refresh-suggestions" class="icon-btn-sm"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                    <div id="suggestions-grid" class="suggestions-grid"></div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="section-results" class="section">
+                <div class="section-header">
+                    <button class="back-btn" data-back="home"><i class="fas fa-arrow-left"></i></button>
+                    <div>
+                        <h2 id="results-title">Results</h2>
+                        <span id="results-count" class="subtitle"></span>
+                    </div>
+                </div>
+                <div id="results-list" class="track-list"></div>
+            </section>
+
+            <!-- Album Section -->
+            <section id="section-album" class="section">
+                <div class="section-header">
+                    <button class="back-btn" data-back="home"><i class="fas fa-arrow-left"></i></button>
+                    <div>
+                        <h2 id="album-title">Album</h2>
+                        <span id="album-artist" class="subtitle"></span>
+                    </div>
+                </div>
+                <div class="album-header">
+                    <img id="album-cover" src="" alt="">
+                    <div class="album-actions">
+                        <button id="play-album-btn" class="btn-primary"><i class="fas fa-play"></i> Play All</button>
+                    </div>
+                </div>
+                <div id="album-tracks" class="track-list"></div>
+            </section>
+
+            <!-- Library Section -->
+            <section id="section-library" class="section">
+                <h2>My Library</h2>
+                <div class="library-tabs">
+                    <button class="lib-tab active" data-lib="favorites">Favorites</button>
+                    <button class="lib-tab" data-lib="playlists">Playlists</button>
+                    <button class="lib-tab" data-lib="downloads">Downloads</button>
+                </div>
+                
+                <div id="lib-favorites" class="lib-content active">
+                    <div id="favorites-list" class="track-list"></div>
+                    <div id="favorites-empty" class="empty-state small">
+                        <i class="fas fa-heart"></i>
+                        <p>No favorites yet</p>
+                    </div>
+                </div>
+                
+                <div id="lib-playlists" class="lib-content">
+                    <div class="create-playlist">
+                        <input type="text" id="new-playlist-name" placeholder="New playlist name">
+                        <button id="create-playlist-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div id="playlists-list"></div>
+                    <div id="playlists-empty" class="empty-state small">
+                        <i class="fas fa-list"></i>
+                        <p>No playlists yet</p>
+                    </div>
+                </div>
+                
+                <div id="lib-downloads" class="lib-content">
+                    <div id="downloads-list" class="track-list"></div>
+                    <div id="downloads-empty" class="empty-state small">
+                        <i class="fas fa-download"></i>
+                        <p>No downloads yet</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="navbar">
+            <button class="nav-btn active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-section="library">
+                <i class="fas fa-book"></i>
+                <span>Library</span>
+            </button>
+        </nav>
+
+        <!-- Mini Player -->
+        <div id="mini-player">
+            <div class="mini-progress"><div id="mini-progress-fill"></div></div>
+            <img id="mini-cover" src="" alt="">
+            <div class="mini-info" id="mini-expand">
+                <span id="mini-title">Not playing</span>
+                <span id="mini-artist">-</span>
+            </div>
+            <div class="mini-controls">
+                <button id="mini-prev"><i class="fas fa-step-backward"></i></button>
+                <button id="mini-play"><i class="fas fa-play"></i></button>
+                <button id="mini-next"><i class="fas fa-step-forward"></i></button>
+            </div>
+        </div>
+
+        <!-- Full Player -->
+        <div id="player">
+            <div class="player-header">
+                <button id="player-close"><i class="fas fa-chevron-down"></i></button>
+                <span>Now Playing</span>
+                <button id="player-menu"><i class="fas fa-ellipsis-h"></i></button>
+            </div>
+            <div class="player-cover">
+                <img id="player-cover-img" src="" alt="">
+            </div>
+            <div class="player-info">
+                <h2 id="player-title">Song Title</h2>
+                <p id="player-artist">Artist</p>
+            </div>
+            <div class="player-progress">
+                <div class="progress-bar" id="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+                <div class="progress-time">
+                    <span id="current-time">0:00</span>
+                    <span id="total-time">0:00</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button id="btn-shuffle"><i class="fas fa-random"></i></button>
+                <button id="btn-prev"><i class="fas fa-step-backward"></i></button>
+                <button id="btn-play" class="main"><i class="fas fa-play"></i></button>
+                <button id="btn-next"><i class="fas fa-step-forward"></i></button>
+                <button id="btn-repeat"><i class="fas fa-redo"></i></button>
+            </div>
+            <div class="player-actions">
+                <button id="btn-heart"><i class="far fa-heart"></i></button>
+                <button id="btn-download"><i class="fas fa-download"></i></button>
+                <button id="btn-playlist"><i class="fas fa-plus"></i></button>
+            </div>
+        </div>
+
+        <!-- Audio Element -->
+        <audio id="audio" preload="metadata"></audio>
+
+        <!-- Notifications -->
+        <div id="notifications"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loading">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
